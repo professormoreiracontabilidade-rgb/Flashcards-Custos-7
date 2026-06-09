@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso de Contabilidade Professor Moreira - Módulo 7 – Departamentalização e Rateios</title>
+<style>
+:root {
+  --azul:#0b2f63;
+  --azul2:#124b92;
+  --rosa:#ffd6e8;
+  --verso:#cfe8ff;
+  --fundo:#f4f8ff;
+  --preto:#111;
+  --verde:#1e8f5a;
+  --vermelho:#b3261e;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#eef6ff,#ffffff);
+  color:var(--preto);
+  min-height:100vh;
+}
+.app {
+  max-width:520px;
+  margin:0 auto;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  padding:12px;
+}
+header {
+  background:var(--azul);
+  color:#fff;
+  border-radius:18px;
+  padding:14px 12px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+header h1 {font-size:20px;margin:0;line-height:1.2;}
+header p {margin:6px 0 0;font-size:14px;font-weight:bold;}
+.screen {display:none;flex:1;}
+.screen.active {display:flex;flex-direction:column;}
+.start {
+  margin-top:18px;
+  background:#fff;
+  border:3px solid var(--azul);
+  border-radius:22px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+}
+.start h2 {margin:0 0 10px;font-size:24px;color:var(--azul);}
+.start p {font-size:18px;line-height:1.35;}
+input {
+  width:100%;
+  padding:16px;
+  border:2px solid var(--azul);
+  border-radius:14px;
+  font-size:20px;
+  margin:12px 0;
+}
+button,.btn {
+  border:0;
+  border-radius:16px;
+  padding:15px 18px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  text-align:center;
+}
+.primary {background:var(--azul);color:white;width:100%;}
+.success {background:var(--verde);color:white;width:100%;margin-top:10px;}
+.barWrap {
+  margin:14px 0 10px;
+  background:#d8e8fb;
+  border-radius:999px;
+  height:18px;
+  overflow:hidden;
+  border:1px solid #a7c8ef;
+}
+.bar {height:100%;width:0%;background:var(--azul2);transition:.25s;}
+.meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-weight:bold;
+  color:var(--azul);
+  font-size:15px;
+  margin-bottom:8px;
+}
+.cardWrap {
+  perspective:1000px;
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:410px;
+}
+.card {
+  width:100%;
+  min-height:390px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .55s;
+  cursor:pointer;
+}
+.card.flipped {transform:rotateY(180deg);}
+.face {
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  border-radius:26px;
+  border:4px solid var(--azul);
+  box-shadow:0 10px 28px rgba(0,0,0,.20);
+  padding:24px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  color:#000;
+}
+.front {background:var(--rosa);}
+.back {background:var(--verso);transform:rotateY(180deg);}
+.label {
+  position:absolute;
+  top:12px;
+  left:14px;
+  background:rgba(255,255,255,.75);
+  color:var(--azul);
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:bold;
+  font-size:13px;
+}
+.text {
+  font-size:27px;
+  line-height:1.22;
+  font-weight:800;
+  white-space:pre-wrap;
+}
+.answer {
+  font-size:24px;
+  line-height:1.28;
+  font-weight:800;
+}
+.hint {
+  position:absolute;
+  bottom:12px;
+  left:0;
+  right:0;
+  font-size:13px;
+  color:#333;
+  font-weight:bold;
+}
+.nav {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+.nav button {
+  background:var(--azul);
+  color:white;
+  font-size:22px;
+}
+.reset {
+  margin-top:10px;
+  width:100%;
+  background:#fff;
+  color:var(--vermelho);
+  border:2px solid var(--vermelho);
+}
+footer {
+  text-align:center;
+  font-size:13px;
+  color:var(--azul);
+  font-weight:bold;
+  padding:10px 0 4px;
+}
+@media (max-width:380px) {
+  .text {font-size:24px;}
+  .answer {font-size:22px;}
+  .card {min-height:360px;}
+  .cardWrap {min-height:380px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Curso de Contabilidade Professor Moreira</h1>
+  <p>Módulo 7 – Departamentalização e Rateios<br>Contabilidade de Custos • CESPE/CEBRASPE</p>
+</header>
+
+<section id="startScreen" class="screen active">
+  <div class="start">
+    <h2>Flashcards Mobile</h2>
+    <p>Digite seu nome para iniciar o módulo.</p>
+    <input id="studentName" placeholder="Nome do aluno">
+    <button class="primary" onclick="saveName()">Iniciar módulo</button>
+    <a id="whatsStart" class="btn success" target="_blank" rel="noopener">Enviar início ao professor</a>
+    <p style="font-size:14px;color:#0b2f63;font-weight:bold;margin-top:14px;">WhatsApp: (61) 98532-3574</p>
+  </div>
+</section>
+
+<section id="flashScreen" class="screen">
+  <div class="barWrap"><div id="bar" class="bar"></div></div>
+  <div class="meta">
+    <span id="counter">Cartão 1/250</span>
+    <span id="percent">0%</span>
+  </div>
+  <div class="cardWrap">
+    <div id="card" class="card" onclick="flipCard()">
+      <div class="face front">
+        <div class="label">Pergunta</div>
+        <div id="question" class="text"></div>
+        <div class="hint">Clique no cartão para virar</div>
+      </div>
+      <div class="face back">
+        <div class="label">Resposta</div>
+        <div id="answer" class="answer"></div>
+        <div class="hint">Clique no cartão para voltar</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <button onclick="prevCard()">⬅ Voltar</button>
+    <button onclick="nextCard()">Avançar ➡</button>
+  </div>
+  <button class="reset" onclick="restart()">Reiniciar</button>
+</section>
+
+<footer>Curso de Contabilidade Professor Moreira • WhatsApp (61) 98532-3574</footer>
+</div>
+
+<script>
+const cards = [{"q": "O que é departamentalização em custos?", "a": "É a divisão da empresa em departamentos para melhor acumular, controlar e apropriar os custos."}, {"q": "Qual é o principal objetivo da departamentalização?", "a": "Apropriar os custos indiretos de forma mais racional aos produtos ou serviços."}, {"q": "Por que a departamentalização é importante?", "a": "Porque melhora o controle dos custos e reduz arbitrariedades no rateio dos custos indiretos."}, {"q": "Departamentalização é mais útil para quais custos?", "a": "Para os custos indiretos de fabricação, pois eles precisam ser distribuídos aos produtos."}, {"q": "O que é departamento?", "a": "É uma unidade administrativa ou produtiva onde se acumulam custos."}, {"q": "Um departamento pode ser produtivo ou de serviço?", "a": "Sim. Os departamentos podem ser produtivos ou auxiliares/de serviços."}, {"q": "O que é centro de custos?", "a": "É uma unidade onde os custos são acumulados para fins de controle e apropriação."}, {"q": "Departamento e centro de custos são sempre a mesma coisa?", "a": "Não necessariamente. Um departamento pode conter um ou mais centros de custos."}, {"q": "O que é custo departamental?", "a": "É o custo acumulado em determinado departamento."}, {"q": "Qual é a lógica da departamentalização?", "a": "Primeiro acumulam-se os custos nos departamentos; depois eles são rateados aos produtos."}, {"q": "A departamentalização ajuda na tomada de decisão?", "a": "Sim. Permite saber onde os custos estão sendo gerados."}, {"q": "A departamentalização ajuda no controle?", "a": "Sim. Facilita a responsabilização e o acompanhamento dos gastos por setor."}, {"q": "A departamentalização elimina totalmente a subjetividade?", "a": "Não. Ela reduz, mas não elimina totalmente a subjetividade dos rateios."}, {"q": "Qual custo normalmente exige critério de rateio?", "a": "O custo indireto de fabricação."}, {"q": "Matéria-prima direta precisa de rateio departamental?", "a": "Em regra, não. Ela é apropriada diretamente ao produto."}, {"q": "Mão de obra direta precisa de rateio departamental?", "a": "Em regra, não, quando é identificável com o produto."}, {"q": "CIF significa o quê?", "a": "Custos Indiretos de Fabricação."}, {"q": "O que são CIF?", "a": "Custos de produção que não podem ser identificados diretamente com cada produto de forma objetiva."}, {"q": "Exemplo clássico de CIF", "a": "Aluguel da fábrica, depreciação das máquinas, supervisão da produção e energia comum da fábrica."}, {"q": "Departamentalização é usada para despesas administrativas?", "a": "Pode ser usada gerencialmente, mas em custos industriais o foco principal é nos custos de fabricação."}, {"q": "O que é mapa de rateio?", "a": "É o demonstrativo que mostra a distribuição dos custos entre departamentos e produtos."}, {"q": "Qual é a primeira etapa do custeio por departamentalização?", "a": "Separar os gastos em custos e despesas."}, {"q": "Qual é a segunda etapa da departamentalização?", "a": "Apropriar os custos diretos diretamente aos produtos."}, {"q": "Qual é a terceira etapa da departamentalização?", "a": "Acumular os custos indiretos nos departamentos."}, {"q": "Qual é a quarta etapa da departamentalização?", "a": "Ratear os custos dos departamentos de serviços aos departamentos produtivos."}, {"q": "Qual é a quinta etapa da departamentalização?", "a": "Ratear os custos dos departamentos produtivos aos produtos."}, {"q": "O que é base de rateio?", "a": "É o critério usado para distribuir custos indiretos."}, {"q": "Uma boa base de rateio deve ter que característica?", "a": "Deve ter relação lógica com o consumo do recurso."}, {"q": "Rateio sem critério lógico pode distorcer o custo?", "a": "Sim. Critérios inadequados geram custos de produtos distorcidos."}, {"q": "CESPE: departamentalização melhora a apropriação dos custos indiretos. Certo ou errado?", "a": "Certo. Esse é um dos objetivos principais da departamentalização."}, {"q": "O que é departamento produtivo?", "a": "É o departamento que atua diretamente na fabricação dos produtos."}, {"q": "Departamento produtivo também é chamado de quê?", "a": "Departamento de produção."}, {"q": "Exemplo de departamento produtivo", "a": "Corte, montagem, pintura, acabamento, usinagem ou embalagem industrial."}, {"q": "O departamento produtivo recebe custos de departamentos de serviços?", "a": "Sim. Depois, seus custos são apropriados aos produtos."}, {"q": "Os custos dos departamentos produtivos são rateados para onde?", "a": "Para os produtos ou serviços produzidos."}, {"q": "O departamento produtivo tem relação direta com o produto?", "a": "Sim. Ele participa diretamente do processo produtivo."}, {"q": "Montagem é departamento produtivo?", "a": "Sim, se participa diretamente da fabricação."}, {"q": "Pintura é departamento produtivo?", "a": "Sim, se atua diretamente no produto."}, {"q": "Acabamento é departamento produtivo?", "a": "Sim, quando faz parte do processo de produção."}, {"q": "Manutenção é sempre departamento produtivo?", "a": "Não. Normalmente é departamento de serviço/auxiliar."}, {"q": "Almoxarifado é departamento produtivo?", "a": "Em regra, não. Normalmente é departamento de serviço."}, {"q": "Controle de qualidade pode ser produtivo ou serviço?", "a": "Depende da estrutura da empresa e da função atribuída no enunciado."}, {"q": "Departamento produtivo acumula apenas custos diretos?", "a": "Não. Pode acumular custos diretos e indiretos do próprio departamento."}, {"q": "O custo do departamento produtivo inclui o que?", "a": "Custos próprios mais custos recebidos dos departamentos de serviços."}, {"q": "Qual é o destino final do custo do departamento produtivo?", "a": "Ser apropriado aos produtos."}, {"q": "Horas-máquina podem ser base de rateio de departamento produtivo?", "a": "Sim, quando o uso das máquinas explica o consumo de custos."}, {"q": "Horas de mão de obra direta podem ser base de rateio?", "a": "Sim, quando refletem o consumo dos recursos produtivos."}, {"q": "Unidades produzidas podem ser base de rateio?", "a": "Sim, quando os produtos consomem recursos de forma semelhante."}, {"q": "O critério de rateio deve ser escolhido ao acaso?", "a": "Não. Deve refletir o consumo dos recursos pelos produtos."}, {"q": "CESPE: todos os departamentos produtivos transferem custos para departamentos de serviços. Certo ou errado?", "a": "Errado. Normalmente os departamentos de serviços transferem custos para os produtivos."}, {"q": "O que é departamento de serviço?", "a": "É o departamento que presta apoio aos departamentos produtivos ou a outros departamentos."}, {"q": "Departamento de serviço também pode ser chamado de quê?", "a": "Departamento auxiliar ou de apoio."}, {"q": "Exemplo de departamento de serviço", "a": "Manutenção, almoxarifado, limpeza, refeitório, segurança e administração da fábrica."}, {"q": "Departamento de serviço fabrica diretamente o produto?", "a": "Não. Ele presta apoio ao processo produtivo."}, {"q": "Os custos do departamento de serviço são apropriados diretamente aos produtos?", "a": "Em regra, não. Primeiro são rateados aos departamentos produtivos."}, {"q": "Manutenção normalmente é departamento de serviço?", "a": "Sim. Ela dá suporte às áreas produtivas."}, {"q": "Almoxarifado normalmente é departamento de serviço?", "a": "Sim. Ele apoia a produção fornecendo materiais."}, {"q": "Limpeza da fábrica pode ser departamento de serviço?", "a": "Sim. É uma atividade de apoio."}, {"q": "Refeitório industrial pode ser departamento de serviço?", "a": "Sim, quando seus custos são tratados como apoio à fábrica."}, {"q": "Segurança patrimonial da fábrica pode ser departamento de serviço?", "a": "Sim, se relacionada ao ambiente fabril."}, {"q": "Departamento de serviço pode prestar serviços a outro departamento de serviço?", "a": "Sim. Isso gera a necessidade de critérios de rateio mais elaborados."}, {"q": "O custo do departamento de serviço deve desaparecer no final do rateio?", "a": "Sim. Ele deve ser redistribuído para os departamentos que receberão apropriação final."}, {"q": "Quando há serviços recíprocos entre departamentos, qual método pode ser usado?", "a": "Método recíproco ou método algébrico."}, {"q": "O método direto reconhece serviços entre departamentos de serviços?", "a": "Não. Ele ignora serviços recíprocos entre departamentos auxiliares."}, {"q": "O método escalonado reconhece parcialmente serviços entre departamentos de serviços?", "a": "Sim. Ele reconhece em uma sequência definida."}, {"q": "O método recíproco reconhece integralmente serviços mútuos?", "a": "Sim. É o método mais completo."}, {"q": "Departamento de serviço deve ter base de rateio própria?", "a": "Sim. A base deve refletir o serviço prestado."}, {"q": "Manutenção pode ser rateada por horas de manutenção?", "a": "Sim. É uma base lógica."}, {"q": "Almoxarifado pode ser rateado por requisições ou valor de materiais?", "a": "Sim, se representar o consumo dos serviços."}, {"q": "Limpeza pode ser rateada por área ocupada?", "a": "Sim. Área ocupada é critério comum."}, {"q": "Energia pode ser rateada por kWh ou potência instalada?", "a": "Sim. São critérios relacionados ao consumo."}, {"q": "Supervisão pode ser rateada por número de empregados?", "a": "Pode, se esse critério refletir o consumo do recurso."}, {"q": "CESPE: departamento de serviço atua diretamente na fabricação do produto. Certo ou errado?", "a": "Errado. Ele presta apoio ao processo produtivo."}, {"q": "CESPE: os custos dos departamentos auxiliares devem ser distribuídos aos departamentos beneficiados. Certo ou errado?", "a": "Certo."}, {"q": "CESPE: manutenção e almoxarifado são exemplos típicos de departamentos auxiliares. Certo ou errado?", "a": "Certo."}, {"q": "O que é rateio?", "a": "É a distribuição de custos indiretos com base em um critério previamente definido."}, {"q": "Quando o rateio é necessário?", "a": "Quando o custo não pode ser identificado diretamente com o produto ou departamento final."}, {"q": "Rateio é sinônimo de apropriação direta?", "a": "Não. Apropriação direta ocorre sem rateio; rateio usa critério de distribuição."}, {"q": "O que é critério de rateio?", "a": "É a base usada para repartir o custo indireto."}, {"q": "Exemplo de critério de rateio por área", "a": "Aluguel, limpeza e seguro predial podem ser rateados pela área ocupada."}, {"q": "Exemplo de critério de rateio por horas-máquina", "a": "Depreciação e manutenção de máquinas podem ser rateadas por horas-máquina."}, {"q": "Exemplo de critério de rateio por mão de obra", "a": "Supervisão pode ser rateada por horas ou número de empregados."}, {"q": "Exemplo de critério de rateio por consumo", "a": "Energia elétrica pode ser rateada por kWh consumido."}, {"q": "O critério de rateio pode afetar o custo do produto?", "a": "Sim. Critérios diferentes podem gerar custos diferentes."}, {"q": "Rateio arbitrário pode prejudicar decisões?", "a": "Sim. Pode distorcer margens, preços e análise de rentabilidade."}, {"q": "Uma base de rateio deve ser causal quando possível?", "a": "Sim. O ideal é haver relação de causa e efeito."}, {"q": "O que é relação de causa e efeito no rateio?", "a": "É a ligação entre o recurso consumido e o fator usado para distribuir o custo."}, {"q": "Se o custo é aluguel da fábrica, qual base costuma ser adequada?", "a": "Área ocupada pelos departamentos."}, {"q": "Se o custo é energia de máquinas, qual base costuma ser adequada?", "a": "Consumo de energia ou horas-máquina."}, {"q": "Se o custo é manutenção, qual base costuma ser adequada?", "a": "Horas de manutenção, número de ordens ou horas-máquina."}, {"q": "Se o custo é supervisão, qual base pode ser usada?", "a": "Horas de mão de obra, número de empregados ou tempo de supervisão."}, {"q": "Se o custo é seguro das instalações, qual base pode ser usada?", "a": "Valor dos bens segurados ou área ocupada."}, {"q": "Se o custo é depreciação de máquinas, qual base pode ser usada?", "a": "Horas-máquina, valor das máquinas ou uso efetivo."}, {"q": "Rateio sempre gera valor exato?", "a": "Não. Rateio é estimativa baseada em critério razoável."}, {"q": "CESPE: rateio é sempre objetivo e elimina julgamento profissional. Certo ou errado?", "a": "Errado. O rateio envolve critérios e pode ter certo grau de subjetividade."}, {"q": "CESPE: a escolha inadequada de base de rateio pode distorcer o custo dos produtos. Certo ou errado?", "a": "Certo."}, {"q": "Rateio primário significa o quê?", "a": "Distribuição inicial dos custos aos departamentos."}, {"q": "Rateio secundário significa o quê?", "a": "Distribuição dos custos dos departamentos de serviços aos departamentos produtivos."}, {"q": "Rateio final significa o quê?", "a": "Distribuição dos custos dos departamentos produtivos aos produtos."}, {"q": "Qual é a ordem geral do rateio departamental?", "a": "Custos aos departamentos; serviços aos produtivos; produtivos aos produtos."}, {"q": "O que é método de rateio direto?", "a": "É o método que distribui os custos dos departamentos de serviços diretamente aos departamentos produtivos."}, {"q": "O método direto considera serviços prestados entre departamentos de serviços?", "a": "Não. Ele ignora serviços entre departamentos auxiliares."}, {"q": "Qual é a principal vantagem do método direto?", "a": "Simplicidade de aplicação."}, {"q": "Qual é a principal limitação do método direto?", "a": "Ignora serviços recíprocos entre departamentos de apoio."}, {"q": "No método direto, os departamentos de serviços recebem custos uns dos outros?", "a": "Não."}, {"q": "No método direto, para onde vão os custos dos departamentos auxiliares?", "a": "Diretamente para os departamentos produtivos."}, {"q": "O método direto é o mais simples?", "a": "Sim."}, {"q": "O método direto é o mais preciso?", "a": "Não. Geralmente é menos preciso que o recíproco."}, {"q": "Quando o método direto é aceitável gerencialmente?", "a": "Quando os serviços entre departamentos auxiliares são irrelevantes ou pouco significativos."}, {"q": "CESPE: o método direto reconhece integralmente serviços recíprocos entre departamentos auxiliares. Certo ou errado?", "a": "Errado."}, {"q": "CESPE: o método direto é simples, mas pode ser menos preciso. Certo ou errado?", "a": "Certo."}, {"q": "No método direto, manutenção prestada ao almoxarifado é considerada?", "a": "Não, se ambos forem departamentos de serviços."}, {"q": "No método direto, manutenção prestada à produção é considerada?", "a": "Sim."}, {"q": "No método direto, almoxarifado prestado à produção é considerado?", "a": "Sim."}, {"q": "O método direto pode gerar distorções?", "a": "Sim, quando há serviços relevantes entre departamentos auxiliares."}, {"q": "O que é método escalonado?", "a": "É o método que distribui os custos dos departamentos de serviços em sequência."}, {"q": "Método escalonado também é chamado de quê?", "a": "Método sequencial ou step-down."}, {"q": "O método escalonado considera serviços entre departamentos auxiliares?", "a": "Sim, parcialmente, conforme a ordem definida."}, {"q": "No método escalonado, um departamento já rateado recebe novos custos depois?", "a": "Em regra, não."}, {"q": "A ordem de rateio importa no método escalonado?", "a": "Sim. A ordem pode alterar os valores finais."}, {"q": "Qual departamento geralmente é rateado primeiro no método escalonado?", "a": "Aquele que presta mais serviços aos demais ou tem maior relevância, conforme critério adotado."}, {"q": "O método escalonado é mais completo que o direto?", "a": "Sim, porque reconhece parcialmente serviços entre departamentos auxiliares."}, {"q": "O método escalonado é menos completo que o recíproco?", "a": "Sim, pois não reconhece integralmente todos os serviços mútuos."}, {"q": "No método escalonado, os custos são transferidos em uma única direção?", "a": "Sim. Depois de rateado, o departamento não volta a receber custos."}, {"q": "CESPE: no método escalonado, a ordem de distribuição dos departamentos auxiliares é irrelevante. Certo ou errado?", "a": "Errado. A ordem pode influenciar o resultado."}, {"q": "CESPE: o método escalonado reconhece parcialmente os serviços entre departamentos auxiliares. Certo ou errado?", "a": "Certo."}, {"q": "O método escalonado é intermediário entre quais métodos?", "a": "Entre o método direto e o método recíproco."}, {"q": "Método escalonado exige cuidado com o quê?", "a": "Com a ordem de rateio e com as bases de distribuição."}, {"q": "Quando usar o método escalonado?", "a": "Quando se deseja mais precisão que o método direto sem a complexidade do recíproco."}, {"q": "O método escalonado pode ser cobrado com tabelas?", "a": "Sim. A banca pode fornecer percentuais de prestação de serviços entre departamentos."}, {"q": "O que é método recíproco?", "a": "É o método que reconhece integralmente os serviços prestados entre departamentos de serviços."}, {"q": "Método recíproco também pode ser chamado de quê?", "a": "Método algébrico ou método das equações simultâneas."}, {"q": "Qual é o método mais completo de rateio dos departamentos de serviços?", "a": "O método recíproco."}, {"q": "O método recíproco considera serviços mútuos?", "a": "Sim. Ele reconhece a reciprocidade entre departamentos auxiliares."}, {"q": "Qual é a desvantagem do método recíproco?", "a": "Maior complexidade de cálculo."}, {"q": "Qual é a vantagem do método recíproco?", "a": "Maior precisão na distribuição dos custos dos departamentos de serviços."}, {"q": "Quando há manutenção prestando serviço ao almoxarifado e almoxarifado à manutenção, qual método reconhece isso integralmente?", "a": "Método recíproco."}, {"q": "O método recíproco pode usar sistema de equações?", "a": "Sim. É comum usar equações simultâneas."}, {"q": "CESPE: o método recíproco ignora serviços entre departamentos auxiliares. Certo ou errado?", "a": "Errado."}, {"q": "CESPE: o método recíproco tende a ser mais preciso que o método direto. Certo ou errado?", "a": "Certo."}, {"q": "O método recíproco é sempre o mais simples?", "a": "Não. Ele é o mais completo, mas também mais complexo."}, {"q": "O método recíproco distribui custos de apoio considerando interdependência?", "a": "Sim."}, {"q": "No método recíproco, departamentos auxiliares podem receber custos entre si?", "a": "Sim, porque o método reconhece os serviços mútuos."}, {"q": "O método recíproco pode ser exagerado para serviços pouco relevantes?", "a": "Sim. Se os valores forem irrelevantes, a complexidade pode não compensar."}, {"q": "Qual palavra-chave indica método recíproco?", "a": "Serviços mútuos, reciprocidade, equações simultâneas ou método algébrico."}, {"q": "O que é apropriação dos CIF?", "a": "É a atribuição dos custos indiretos de fabricação aos produtos por meio de critérios de rateio."}, {"q": "CIF é apropriado diretamente sem critério?", "a": "Não. Como é indireto, exige critério de rateio ou direcionador."}, {"q": "Aluguel da fábrica é CIF?", "a": "Sim, quando relacionado ao ambiente produtivo."}, {"q": "Depreciação de máquinas fabris é CIF?", "a": "Sim, quando não atribuída diretamente a um produto específico."}, {"q": "Salário do supervisor da fábrica é CIF?", "a": "Sim. Normalmente é custo indireto de fabricação."}, {"q": "Energia elétrica da fábrica pode ser CIF?", "a": "Sim, se não for mensurada diretamente por produto."}, {"q": "Material indireto é CIF?", "a": "Sim. Materiais auxiliares ou de baixo valor podem ser custos indiretos."}, {"q": "Mão de obra indireta é CIF?", "a": "Sim. Supervisores, manutenção e apoio fabril são exemplos."}, {"q": "CIF real é o quê?", "a": "É o custo indireto efetivamente incorrido."}, {"q": "CIF aplicado é o quê?", "a": "É o CIF apropriado aos produtos por taxa predeterminada ou critério de aplicação."}, {"q": "Taxa predeterminada de CIF é usada para quê?", "a": "Para aplicar custos indiretos aos produtos com base em uma estimativa."}, {"q": "Fórmula básica da taxa predeterminada de CIF", "a": "CIF estimado ÷ base estimada de aplicação."}, {"q": "Se a base é hora-máquina, como aplicar o CIF?", "a": "Multiplica-se a taxa por hora-máquina pelas horas consumidas pelo produto."}, {"q": "Se a base é MOD, como aplicar o CIF?", "a": "Distribui-se o CIF conforme horas ou valor de mão de obra direta."}, {"q": "CIF subaplicado ocorre quando?", "a": "Quando o CIF aplicado é menor que o CIF real."}, {"q": "CIF superaplicado ocorre quando?", "a": "Quando o CIF aplicado é maior que o CIF real."}, {"q": "CIF superaplicado significa excesso de custo aplicado?", "a": "Sim. Aplicou-se aos produtos mais CIF do que o efetivamente incorrido."}, {"q": "CIF subaplicado significa falta de custo aplicado?", "a": "Sim. Aplicou-se aos produtos menos CIF do que o efetivamente incorrido."}, {"q": "CESPE: CIF sempre pode ser identificado diretamente com o produto. Certo ou errado?", "a": "Errado. CIF é indireto."}, {"q": "CESPE: aluguel da fábrica pode ser apropriado aos produtos por rateio. Certo ou errado?", "a": "Certo."}, {"q": "CESPE: supervisão da fábrica é exemplo de mão de obra direta. Certo ou errado?", "a": "Errado. Normalmente é mão de obra indireta/CIF."}, {"q": "CESPE: depreciação linear de máquinas industriais normalmente é custo indireto. Certo ou errado?", "a": "Certo, salvo identificação objetiva por produto."}, {"q": "CESPE: energia dos pontos de luz da fábrica normalmente é custo direto. Certo ou errado?", "a": "Errado. Normalmente é custo indireto."}, {"q": "CESPE: materiais de manutenção e limpeza da fábrica são sempre custos diretos. Certo ou errado?", "a": "Errado. Normalmente são indiretos."}, {"q": "CESPE: custos indiretos precisam de critério de alocação. Certo ou errado?", "a": "Certo."}, {"q": "Pegadinha: todo custo da fábrica é direto?", "a": "Não. Muitos custos fabris são indiretos, como aluguel, supervisão e depreciação comum."}, {"q": "Pegadinha: todo custo indireto é fixo?", "a": "Não. Pode haver custo indireto variável, como energia indireta variável."}, {"q": "Pegadinha: todo custo direto é variável?", "a": "Não necessariamente. A classificação direto/indireto é diferente de fixo/variável."}, {"q": "Pegadinha: aluguel da fábrica é despesa?", "a": "Não. Em regra, é custo de fabricação."}, {"q": "Pegadinha: aluguel do escritório administrativo é custo?", "a": "Não. Em regra, é despesa administrativa."}, {"q": "Pegadinha: depreciação de máquina fabril é despesa?", "a": "Não. Em regra, é custo de fabricação."}, {"q": "Pegadinha: depreciação do prédio administrativo é custo?", "a": "Não. É despesa administrativa."}, {"q": "Pegadinha: departamento de serviço vende produto?", "a": "Não. Ele apoia a produção."}, {"q": "Pegadinha: departamento produtivo sempre presta serviços aos auxiliares?", "a": "Não. Normalmente recebe serviços dos auxiliares."}, {"q": "Pegadinha: método direto é o mais preciso?", "a": "Não. É o mais simples, mas ignora serviços entre auxiliares."}, {"q": "Pegadinha: método recíproco é o mais simples?", "a": "Não. É o mais completo e mais complexo."}, {"q": "Pegadinha: método escalonado independe da ordem?", "a": "Não. A ordem pode afetar o resultado."}, {"q": "Pegadinha: base de rateio pode ser escolhida sem lógica?", "a": "Não. Deve refletir o consumo do recurso."}, {"q": "Pegadinha: rateio muda o custo total da empresa?", "a": "Não. Ele apenas distribui o custo entre objetos de custeio."}, {"q": "Pegadinha: rateio altera o gasto incorrido?", "a": "Não. O gasto já ocorreu; o rateio apenas apropria."}, {"q": "Pegadinha: custo direto não precisa de rastreamento?", "a": "Precisa ser identificado objetivamente com o produto, mas não por rateio."}, {"q": "Pegadinha: custo indireto pode ser apropriado sem estimativa?", "a": "Normalmente não. Ele requer rateio, direcionador ou taxa."}, {"q": "Pegadinha: área ocupada é sempre melhor critério?", "a": "Não. Depende do tipo de custo a ser rateado."}, {"q": "Pegadinha: horas-máquina servem para qualquer custo?", "a": "Não. São adequadas quando o custo tem relação com uso de máquinas."}, {"q": "Pegadinha: número de empregados serve para qualquer custo?", "a": "Não. Só é adequado se refletir o consumo do recurso."}, {"q": "Pegadinha: departamentalização é obrigatória em toda empresa?", "a": "Não necessariamente. É uma técnica útil, especialmente quando os CIF são relevantes."}, {"q": "Pegadinha: departamentalização só serve para prova?", "a": "Não. Também serve para gestão, controle e tomada de decisão."}, {"q": "Pegadinha: custos dos departamentos auxiliares ficam acumulados neles para sempre?", "a": "Não. Devem ser redistribuídos aos departamentos beneficiados."}, {"q": "Pegadinha: todos os custos dos departamentos produtivos vão para o resultado imediatamente?", "a": "Não. Eles são apropriados aos produtos e podem compor estoques antes do resultado."}, {"q": "Pegadinha: custo do produto vendido inclui apenas custos diretos?", "a": "Não. Pelo custeio por absorção, inclui custos diretos e indiretos de produção."}, {"q": "Qual é a sequência matadora da departamentalização?", "a": "Separar custos e despesas; apropriar diretos; acumular indiretos; ratear serviços; apropriar produtivos aos produtos."}, {"q": "Resumo: departamento produtivo", "a": "Atua diretamente na fabricação e transfere seus custos aos produtos."}, {"q": "Resumo: departamento de serviço", "a": "Presta apoio e transfere seus custos aos departamentos beneficiados."}, {"q": "Resumo: método direto", "a": "Simples; ignora serviços entre departamentos auxiliares."}, {"q": "Resumo: método escalonado", "a": "Sequencial; reconhece parcialmente serviços entre auxiliares."}, {"q": "Resumo: método recíproco", "a": "Completo; reconhece integralmente serviços mútuos."}, {"q": "Resumo: CIF", "a": "Custo indireto de fabricação apropriado aos produtos por critério de rateio."}, {"q": "Resumo: base de rateio", "a": "Critério usado para distribuir custos indiretos."}, {"q": "Resumo: melhor critério de rateio", "a": "Aquele com maior relação lógica com o consumo do recurso."}, {"q": "Resumo final do módulo 7", "a": "Departamentalização organiza custos por setores e melhora a apropriação dos custos indiretos aos produtos."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamentalização?", "a": "A ideia-chave é: organiza a empresa em departamentos para acumular e distribuir custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento produtivo?", "a": "A ideia-chave é: participa diretamente da fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento de serviço?", "a": "A ideia-chave é: presta apoio à produção."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio direto?", "a": "A ideia-chave é: leva custos auxiliares diretamente aos produtivos."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio escalonado?", "a": "A ideia-chave é: distribui custos em sequência."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio recíproco?", "a": "A ideia-chave é: reconhece serviços mútuos entre departamentos auxiliares."}, {"q": "Revisão CESPE: qual é a ideia-chave de CIF?", "a": "A ideia-chave é: representa custos indiretos de fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de base de rateio?", "a": "A ideia-chave é: define o critério de distribuição."}, {"q": "Revisão CESPE: qual é a ideia-chave de mapa de rateio?", "a": "A ideia-chave é: demonstra a distribuição dos custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de centro de custos?", "a": "A ideia-chave é: acumula custos para controle."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamentalização?", "a": "A ideia-chave é: organiza a empresa em departamentos para acumular e distribuir custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento produtivo?", "a": "A ideia-chave é: participa diretamente da fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento de serviço?", "a": "A ideia-chave é: presta apoio à produção."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio direto?", "a": "A ideia-chave é: leva custos auxiliares diretamente aos produtivos."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio escalonado?", "a": "A ideia-chave é: distribui custos em sequência."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio recíproco?", "a": "A ideia-chave é: reconhece serviços mútuos entre departamentos auxiliares."}, {"q": "Revisão CESPE: qual é a ideia-chave de CIF?", "a": "A ideia-chave é: representa custos indiretos de fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de base de rateio?", "a": "A ideia-chave é: define o critério de distribuição."}, {"q": "Revisão CESPE: qual é a ideia-chave de mapa de rateio?", "a": "A ideia-chave é: demonstra a distribuição dos custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de centro de custos?", "a": "A ideia-chave é: acumula custos para controle."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamentalização?", "a": "A ideia-chave é: organiza a empresa em departamentos para acumular e distribuir custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento produtivo?", "a": "A ideia-chave é: participa diretamente da fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento de serviço?", "a": "A ideia-chave é: presta apoio à produção."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio direto?", "a": "A ideia-chave é: leva custos auxiliares diretamente aos produtivos."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio escalonado?", "a": "A ideia-chave é: distribui custos em sequência."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio recíproco?", "a": "A ideia-chave é: reconhece serviços mútuos entre departamentos auxiliares."}, {"q": "Revisão CESPE: qual é a ideia-chave de CIF?", "a": "A ideia-chave é: representa custos indiretos de fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de base de rateio?", "a": "A ideia-chave é: define o critério de distribuição."}, {"q": "Revisão CESPE: qual é a ideia-chave de mapa de rateio?", "a": "A ideia-chave é: demonstra a distribuição dos custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de centro de custos?", "a": "A ideia-chave é: acumula custos para controle."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamentalização?", "a": "A ideia-chave é: organiza a empresa em departamentos para acumular e distribuir custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento produtivo?", "a": "A ideia-chave é: participa diretamente da fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento de serviço?", "a": "A ideia-chave é: presta apoio à produção."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio direto?", "a": "A ideia-chave é: leva custos auxiliares diretamente aos produtivos."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio escalonado?", "a": "A ideia-chave é: distribui custos em sequência."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio recíproco?", "a": "A ideia-chave é: reconhece serviços mútuos entre departamentos auxiliares."}, {"q": "Revisão CESPE: qual é a ideia-chave de CIF?", "a": "A ideia-chave é: representa custos indiretos de fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de base de rateio?", "a": "A ideia-chave é: define o critério de distribuição."}, {"q": "Revisão CESPE: qual é a ideia-chave de mapa de rateio?", "a": "A ideia-chave é: demonstra a distribuição dos custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de centro de custos?", "a": "A ideia-chave é: acumula custos para controle."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamentalização?", "a": "A ideia-chave é: organiza a empresa em departamentos para acumular e distribuir custos."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento produtivo?", "a": "A ideia-chave é: participa diretamente da fabricação."}, {"q": "Revisão CESPE: qual é a ideia-chave de departamento de serviço?", "a": "A ideia-chave é: presta apoio à produção."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio direto?", "a": "A ideia-chave é: leva custos auxiliares diretamente aos produtivos."}, {"q": "Revisão CESPE: qual é a ideia-chave de rateio escalonado?", "a": "A ideia-chave é: distribui custos em sequência."}];
+let index = Number(localStorage.getItem('pm_mod7_departamentalizacao_index') || 0);
+let student = localStorage.getItem('pm_student_name') || '';
+
+const startScreen = document.getElementById('startScreen');
+const flashScreen = document.getElementById('flashScreen');
+const cardEl = document.getElementById('card');
+const qEl = document.getElementById('question');
+const aEl = document.getElementById('answer');
+const counterEl = document.getElementById('counter');
+const percentEl = document.getElementById('percent');
+const barEl = document.getElementById('bar');
+const nameInput = document.getElementById('studentName');
+const whatsStart = document.getElementById('whatsStart');
+
+nameInput.value = student;
+updateWhats();
+
+if (student) {
+  startScreen.classList.remove('active');
+  flashScreen.classList.add('active');
+  showCard();
+}
+
+function updateWhats() {
+  const msg = encodeURIComponent(`Professor Moreira, eu iniciei o Módulo 7 – Departamentalização e Rateios. Nome: ${nameInput.value || 'Aluno'}`);
+  whatsStart.href = `https://wa.me/5561985323574?text=${msg}`;
+}
+nameInput.addEventListener('input', updateWhats);
+
+function saveName() {
+  const n = nameInput.value.trim();
+  if (!n) {
+    alert('Digite o nome do aluno para iniciar.');
+    return;
+  }
+  student = n;
+  localStorage.setItem('pm_student_name', student);
+  updateWhats();
+  startScreen.classList.remove('active');
+  flashScreen.classList.add('active');
+  showCard();
+}
+function showCard() {
+  if (index < 0) index = 0;
+  if (index >= cards.length) index = cards.length - 1;
+  localStorage.setItem('pm_mod7_departamentalizacao_index', index);
+  cardEl.classList.remove('flipped');
+  qEl.textContent = cards[index].q;
+  aEl.textContent = cards[index].a;
+  counterEl.textContent = `Cartão ${index + 1}/${cards.length}`;
+  const pct = Math.round(((index + 1) / cards.length) * 100);
+  percentEl.textContent = `${pct}%`;
+  barEl.style.width = `${pct}%`;
+}
+function flipCard() { cardEl.classList.toggle('flipped'); }
+function nextCard() {
+  if (index < cards.length - 1) {
+    index++;
+    showCard();
+  } else {
+    const msg = encodeURIComponent(`Professor Moreira, concluí o Módulo 7 – Departamentalização e Rateios. Nome: ${student || 'Aluno'}.`);
+    if (confirm('Parabéns! Você concluiu o módulo. Deseja enviar a conclusão ao professor?')) {
+      window.open(`https://wa.me/5561985323574?text=${msg}`, '_blank');
+    }
+  }
+}
+function prevCard() {
+  if (index > 0) {
+    index--;
+    showCard();
+  }
+}
+function restart() {
+  if (confirm('Deseja reiniciar este módulo?')) {
+    index = 0;
+    localStorage.setItem('pm_mod7_departamentalizacao_index', index);
+    showCard();
+  }
+}
+</script>
+</body>
+</html>
